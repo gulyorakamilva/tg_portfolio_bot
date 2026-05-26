@@ -43,7 +43,20 @@ def contact(message):
 def skills(message):
 	bot.send_message(message.chat.id, "Python dasturlash tilini o`rganmoqdaman. \n Web dasturlashga qiziqaman. \n Kelajakda web dasturchi bo`lishни xohlayman.")
 
-@bot.message_handler(func=lambda message:message.text == "Projects")
+@bot.message_handler(func=lambda message: message.text == "Projects")
 def projects(message):
-	bot.send_message(message.chat.id, "Hozirda hech qanday loyihalarim yo`q, lekin kelajakda o`zimни qiziqtirgan sohada loyihalar yaratishни rejalashtirganman.")
+    text = (
+        "*Loyihalarim*\n"
+        "- Krilldan lotinga lotindan krillga o`tkazuvchi "
+        "[bot](https://github.com/gulyorakamilva/cyrillic_to_latin_bot)\n"
+        "- Tibbiy yordam xizmati "
+        "[website](https://github.com/gulyorakamilva/medical-assistance)\n"
+    )
+
+    bot.send_message(
+        message.chat.id,
+        text,
+        parse_mode='Markdown'
+    )
+
 bot.infinity_polling()
